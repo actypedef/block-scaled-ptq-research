@@ -1,0 +1,4 @@
+interface:
+  display_name: "Block-Scaled PTQ Research"
+  short_description: "Plan and validate block-scaled PTQ research"
+  default_prompt: "Use $research-block-scaled-ptq to design an evidence-backed block-scaled PTQ research plan and benchmark protocol."

@@ -1,0 +1,41 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Validate repository and skill metadata
+        run: python tools/validate_repo.py
+
+      - name: Test experiment manifest validator
+        run: python skills/research-block-scaled-ptq/scripts/validate_experiment.py --self-test
+
+      - name: Test benchmark aggregator
+        run: python skills/research-block-scaled-ptq/scripts/aggregate_benchmarks.py --self-test
+
+      - name: Smoke-test environment inspection
+        run: python skills/research-block-scaled-ptq/scripts/inspect_environment.py --repo . --compact

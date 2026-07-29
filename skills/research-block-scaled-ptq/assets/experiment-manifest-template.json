@@ -1,0 +1,115 @@
+{
+  "_template_note": "Replace every TODO, remove claim scopes and measurement levels that are not part of the study, then run validate_experiment.py.",
+  "project": {
+    "name": "TODO",
+    "research_question": "TODO",
+    "hypothesis": "TODO",
+    "claim_scopes": [
+      "accuracy",
+      "single-kernel",
+      "overhead",
+      "e2e"
+    ]
+  },
+  "method": {
+    "formats": [
+      "TODO"
+    ],
+    "offline_work": [
+      "TODO"
+    ],
+    "online_work": [
+      "TODO"
+    ],
+    "hardware_mapping": [
+      "TODO"
+    ]
+  },
+  "environment": {
+    "gpu": "TODO",
+    "architecture": "TODO",
+    "driver": "TODO",
+    "cuda": "TODO",
+    "compiler": "TODO",
+    "cutlass_revision": "TODO",
+    "framework": "TODO",
+    "framework_revision": "TODO",
+    "repository_revision": "TODO",
+    "build_target": "TODO"
+  },
+  "accuracy": {
+    "models": [
+      "TODO"
+    ],
+    "tasks": [
+      {
+        "name": "TODO",
+        "reason": "TODO"
+      }
+    ],
+    "metrics": [
+      "TODO"
+    ],
+    "calibration": {
+      "dataset": "TODO",
+      "samples": 128,
+      "sequence_length": 2048,
+      "seed": 0
+    },
+    "baselines": [
+      {
+        "name": "TODO",
+        "category": "full-precision"
+      },
+      {
+        "name": "TODO",
+        "category": "format-matched-rtn"
+      },
+      {
+        "name": "TODO",
+        "category": "representative-method"
+      }
+    ]
+  },
+  "efficiency": {
+    "levels": [
+      "single-kernel",
+      "overhead-breakdown",
+      "operator",
+      "model-e2e",
+      "framework-e2e"
+    ],
+    "shapes": [
+      "TODO"
+    ],
+    "metrics": [
+      "latency_us",
+      "tokens_per_second",
+      "memory_gib"
+    ],
+    "warmup": 20,
+    "repetitions": 100,
+    "timing_method": "TODO",
+    "framework_workload": {
+      "engine": "TODO",
+      "input_distribution": "TODO",
+      "output_distribution": "TODO",
+      "concurrency": "TODO"
+    }
+  },
+  "evidence": {
+    "correctness_command": "TODO",
+    "accuracy_command": "TODO",
+    "performance_command": "TODO",
+    "profile_command": "TODO",
+    "tolerances": {
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    "promotion_criteria": [
+      "TODO"
+    ],
+    "raw_results": "TODO",
+    "report": "TODO"
+  }
+}
